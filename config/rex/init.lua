@@ -31,17 +31,11 @@ end
 -- 2. macOS-native bindings
 ------------------------------------------------------------------------------
 
--- Pane focus (cmd+k replaces the default session picker; macOS may keep cmd+h for Hide)
-rex.bind("cmd+h", "pane.focus", { direction = "left" })
-rex.bind("cmd+j", "pane.focus", { direction = "down" })
-rex.bind("cmd+k", "pane.focus", { direction = "up" })
-rex.bind("cmd+l", "pane.focus", { direction = "right" })
-
 -- Splits
-rex.bind("shift+cmd+h", "pane.split", { direction = "left" })
-rex.bind("shift+cmd+j", "pane.split", { direction = "down" })
-rex.bind("shift+cmd+k", "pane.split", { direction = "up" })
-rex.bind("shift+cmd+l", "pane.split", { direction = "right" })
+rex.bind("shift+alt+h", "pane.split", { direction = "left" })
+rex.bind("shift+alt+j", "pane.split", { direction = "down" })
+rex.bind("shift+alt+k", "pane.split", { direction = "up" })
+rex.bind("shift+alt+l", "pane.split", { direction = "right" })
 
 -- Zoom
 rex.bind("shift+cmd+m", "pane.zoom")
