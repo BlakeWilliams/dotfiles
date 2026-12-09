@@ -78,6 +78,9 @@ copy_file config/lazygit/config.yml ~/.config/lazygit/config.yml
 # Ghostty
 copy_file config/ghostty/config ~/.config/ghostty/config
 
+# Rex
+copy_file config/rex/init.lua ~/.config/rex/init.lua
+
 # Alacritty
 copy_file config/alacritty.yml ~/.config/alacritty.yml
 
