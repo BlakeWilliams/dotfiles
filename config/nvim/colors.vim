@@ -19,6 +19,14 @@ hi! link LspReferenceRead Error
 hi! link LspReferenceText Yellow
 hi! link LspReferenceWrite Yellow
 
+" Inside Rex, follow Rex's theme. Skip the sync below: it writes Neovim's
+" colors into the terminal (clobbering Rex's palette) and polls a file that
+" would switch the colorscheme away from rex.
+if !empty($REX_BLOCK)
+  colorscheme rex
+  finish
+endif
+
 let g:everforest_enable_italic = 1
 let g:everforest_material_background = 'hard'
 let g:airline_theme="everforest"
