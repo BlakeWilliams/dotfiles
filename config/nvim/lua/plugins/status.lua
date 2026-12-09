@@ -123,7 +123,11 @@ return {
       return {
         options = {
           icons_enabled = true,
-          theme = 'auto',
+          -- Re-evaluated on every ColorScheme event
+          theme = function()
+            if vim.g.colors_name == 'rex' then return require('rex_theme').lualine() end
+            return 'auto'
+          end,
           component_separators = { left = '', right = ''},
           section_separators = { left = '', right = ''},
           disabled_filetypes = {
@@ -143,11 +147,12 @@ return {
           lualine_x = {
             {
               'diagnostics',
+              -- Functions, so lualine re-reads them after a colorscheme change
               diagnostics_color = {
-                warn = { fg = extract_color("WarningMsg", "fg") },
-                info = { fg = extract_color("Identifier", "fg") },
-                hint = { fg = extract_color("String", "fg") },
-                error = { fg = extract_color("ErrorMsg", "fg") },
+                warn = function() return { fg = extract_color("WarningMsg", "fg") } end,
+                info = function() return { fg = extract_color("Identifier", "fg") } end,
+                hint = function() return { fg = extract_color("String", "fg") } end,
+                error = function() return { fg = extract_color("ErrorMsg", "fg") } end,
               },
               sections = { 'error', 'warn', 'hint', 'info', },
               always_visible = false,
